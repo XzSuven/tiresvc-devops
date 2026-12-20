@@ -126,7 +126,7 @@ app.delete('/api/tire-jobs/:id', async (req, res, next) => {
 });
 
 
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   log('error', err.message);
   res.status(500).json({ error: 'внутренняя ошибка сервера' });
 });
