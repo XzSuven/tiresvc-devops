@@ -8,8 +8,8 @@ describe('calcWaitMinutes — ожидание, мин', () => {
     expect(calcWaitMinutes('regular')).toBe(120);
   });
 
-  test('приоритетная очередь — 40', () => {
-    expect(calcWaitMinutes('priority')).toBe(40);
+  test('приоритетная очередь — 15', () => {
+    expect(calcWaitMinutes('priority')).toBe(15);
   });
 
   test('неизвестное значение вызывает ошибку', () => {
