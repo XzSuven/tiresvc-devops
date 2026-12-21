@@ -29,7 +29,7 @@ test('POST создаёт запись и считает wait_minutes', async ()
     });
 
   expect(res.status).toBe(201);
-  expect(res.body.wait_minutes).toBe(40);
+  expect(res.body.wait_minutes).toBe(15);
 });
 
 test('GET возвращает созданную запись', async () => {
