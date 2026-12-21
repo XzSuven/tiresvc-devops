@@ -1,6 +1,6 @@
 const LEVELS = {
   regular: 120, // обычная
-  priority: 40, // приоритетная
+  priority: 15, // приоритетная
 };
 
 function calcWaitMinutes(level) {
