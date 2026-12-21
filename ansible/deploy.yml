@@ -1,0 +1,51 @@
+---
+- name: Deploy TireSvc with Docker Compose on localhost
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+
+  tasks:
+    - name: Check that local .env exists
+      ansible.builtin.stat:
+        path: "{{ project_dir }}/.env"
+      register: env_file
+
+    - name: Require local .env file
+      ansible.builtin.fail:
+        msg: "Create .env from .env.example before deploying."
+      when: not env_file.stat.exists
+
+    - name: Validate Docker Compose configuration
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - config
+          - --quiet
+      args:
+        chdir: "{{ project_dir }}"
+      changed_when: false
+
+    - name: Start the application stack
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - up
+          - -d
+          - --build
+      args:
+        chdir: "{{ project_dir }}"
+
+    - name: Wait for the application health endpoint
+      ansible.builtin.uri:
+        url: http://localhost:3000/health
+        method: GET
+        status_code: 200
+      register: health
+      retries: 20
+      delay: 3
+      until: health.status == 200
